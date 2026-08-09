@@ -1,0 +1,210 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background: #05080d;
+    color: #dff7ff;
+
+    font-family: Arial, sans-serif;
+}
+
+#jarvis {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px;
+}
+
+/* TOP */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    letter-spacing: 5px;
+}
+
+.status {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    margin-right: 8px;
+
+    border-radius: 50%;
+    background: #00eaff;
+
+    box-shadow: 0 0 15px #00eaff;
+}
+
+/* CORE */
+
+.core {
+    position: relative;
+
+    width: 400px;
+    height: 400px;
+
+    margin: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ring {
+    position: absolute;
+
+    border: 1px solid #00eaff;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px rgba(0, 234, 255, 0.4),
+        inset 0 0 20px rgba(0, 234, 255, 0.15);
+}
+
+.ring-1 {
+    width: 280px;
+    height: 280px;
+
+    animation: rotate 12s linear infinite;
+}
+
+.ring-2 {
+    width: 220px;
+    height: 220px;
+
+    border-style: dashed;
+
+    animation: rotateReverse 8s linear infinite;
+}
+
+.ring-3 {
+    width: 150px;
+    height: 150px;
+
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.core-center {
+    width: 80px;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #00eaff;
+    border-radius: 50%;
+
+    font-size: 34px;
+
+    box-shadow:
+        0 0 30px #00eaff,
+        inset 0 0 25px rgba(0, 234, 255, 0.3);
+}
+
+/* MESSAGE */
+
+.message {
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+#message {
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+#submessage {
+    margin-top: 10px;
+
+    font-size: 13px;
+
+    opacity: 0.5;
+}
+
+/* NAV */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+button {
+    padding: 10px 20px;
+
+    background: transparent;
+
+    border: 1px solid rgba(0, 234, 255, 0.35);
+
+    color: #dff7ff;
+
+    cursor: pointer;
+
+    letter-spacing: 2px;
+}
+
+button:hover {
+    background: rgba(0, 234, 255, 0.1);
+
+    border-color: #00eaff;
+
+    box-shadow: 0 0 15px rgba(0, 234, 255, 0.3);
+}
+
+/* ANIMATIONS */
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotateReverse {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
