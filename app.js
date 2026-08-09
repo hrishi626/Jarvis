@@ -1,29 +1,39 @@
 // ===============================
-// JARVIS CORE
-// ===============================
-
-let models = JSON.parse(localStorage.getItem("jarvisModels")) || [];
-
-
-// ===============================
-// PAGE NAVIGATION
+// JARVIS NAVIGATION
 // ===============================
 
 function showPage(pageName) {
 
-    document.querySelectorAll(".page").forEach(page => {
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page) {
         page.classList.remove("active");
     });
 
-    const page = document.getElementById(pageName);
+    const target = document.getElementById(pageName);
 
-    if (page) {
-        page.classList.add("active");
+    if (target) {
+        target.classList.add("active");
     }
 
     if (pageName === "models") {
         renderModelLibrary();
     }
+}
+
+
+// ===============================
+// MODEL STORAGE
+// ===============================
+
+let models = [];
+
+try {
+    models = JSON.parse(
+        localStorage.getItem("jarvisModels") || "[]"
+    );
+} catch (error) {
+    models = [];
 }
 
 
@@ -35,6 +45,369 @@ function renderModelLibrary() {
 
     const grid = document.getElementById("modelGrid");
 
+    if (!grid) return;
+
+    grid.innerHTML = "";
+
+
+    // CREATE MODEL CARD
+
+    const createCard = document.createElement("div");
+
+    createCard.className = "model-card";
+
+    createCard.innerHTML = `
+        <div class="model-preview">+</div>
+
+        <div>
+            <div class="model-name">CREATE MODEL</div>
+            <div class="model-type">NEW 3D MODEL</div>
+        </div>
+    `;
+
+    createCard.onclick = function() {
+        showPage("create");
+    };
+
+    grid.appendChild(createCard);
+
+
+    // EXISTING MODELS
+
+    models.forEach(function(model) {
+
+        const card = document.createElement("div");
+
+        card.className = "model-card";
+
+        card.innerHTML = `
+            <div class="model-preview">◆</div>
+
+            <div>
+                <div class="model-name">
+                    ${escapeHTML(model.name)}
+                </div>
+
+                <div class="model-type">
+                    ${escapeHTML(model.type || "3D MODEL")}
+                </div>
+            </div>
+        `;
+
+        card.onclick = function() {
+            openModel(model);
+        };
+
+        grid.appendChild(card);
+    });
+}
+
+
+// ===============================
+// CREATE MODEL
+// ===============================
+
+function createModel() {
+
+    const name =
+        document.getElementById("modelName").value.trim();
+
+    const description =
+        document.getElementById("modelDescription").value.trim();
+
+
+    if (!name) {
+        alert("MODEL NAME REQUIRED");
+        return;
+    }
+
+
+    const model = {
+
+        id: Date.now(),
+
+        name: name,
+
+        description:
+            description || "No description provided.",
+
+        type:
+            detectModelType(description)
+
+    };
+
+
+    models.push(model);
+
+
+    localStorage.setItem(
+        "jarvisModels",
+        JSON.stringify(models)
+    );
+
+
+    openModel(model);
+}
+
+
+// ===============================
+// OPEN MODEL
+// ===============================
+
+function openModel(model) {
+
+    document.getElementById("viewerTitle").textContent =
+        model.name;
+
+    document.getElementById("viewerDescription").textContent =
+        model.description;
+
+
+    showPage("viewer");
+
+
+    setTimeout(function() {
+        create3DModel(model);
+    }, 100);
+}
+
+
+// ===============================
+// MODEL TYPE
+// ===============================
+
+function detectModelType(description) {
+
+    const text =
+        description.toLowerCase();
+
+
+    if (text.includes("earth")) {
+        return "PLANET";
+    }
+
+    if (text.includes("sphere")) {
+        return "SPHERE";
+    }
+
+    if (text.includes("cube")) {
+        return "CUBE";
+    }
+
+    if (text.includes("robot")) {
+        return "ROBOT";
+    }
+
+    return "3D MODEL";
+}
+
+
+// ===============================
+// THREE.JS VIEWER
+// ===============================
+
+let scene;
+let camera;
+let renderer;
+let currentObject;
+
+
+function create3DModel(model) {
+
+    const container =
+        document.getElementById("threeContainer");
+
+    if (!container) return;
+
+
+    container.innerHTML = "";
+
+
+    // SCENE
+
+    scene = new THREE.Scene();
+
+    scene.background =
+        new THREE.Color(0x02060a);
+
+
+    // CAMERA
+
+    camera =
+        new THREE.PerspectiveCamera(
+            45,
+            container.clientWidth /
+            container.clientHeight,
+            0.1,
+            100
+        );
+
+    camera.position.z = 4;
+
+
+    // RENDERER
+
+    renderer =
+        new THREE.WebGLRenderer({
+            antialias: true
+        });
+
+    renderer.setSize(
+        container.clientWidth,
+        container.clientHeight
+    );
+
+    renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, 2)
+    );
+
+
+    container.appendChild(
+        renderer.domElement
+    );
+
+
+    // LIGHT
+
+    const ambient =
+        new THREE.AmbientLight(
+            0xffffff,
+            0.7
+        );
+
+    scene.add(ambient);
+
+
+    const directional =
+        new THREE.DirectionalLight(
+            0xffffff,
+            1
+        );
+
+    directional.position.set(5, 5, 5);
+
+    scene.add(directional);
+
+
+    // OBJECT
+
+    let geometry;
+
+    let material =
+        new THREE.MeshStandardMaterial({
+            color: 0x00eaff,
+            roughness: 0.5
+        });
+
+
+    if (model.type === "PLANET") {
+
+        geometry =
+            new THREE.SphereGeometry(
+                1.2,
+                64,
+                64
+            );
+
+        material =
+            new THREE.MeshStandardMaterial({
+                color: 0x1677ff,
+                roughness: 0.8
+            });
+
+    } else if (model.type === "SPHERE") {
+
+        geometry =
+            new THREE.SphereGeometry(
+                1,
+                48,
+                48
+            );
+
+    } else if (model.type === "CUBE") {
+
+        geometry =
+            new THREE.BoxGeometry(
+                1.7,
+                1.7,
+                1.7
+            );
+
+    } else {
+
+        geometry =
+            new THREE.IcosahedronGeometry(
+                1.2,
+                1
+            );
+    }
+
+
+    currentObject =
+        new THREE.Mesh(
+            geometry,
+            material
+        );
+
+
+    scene.add(currentObject);
+
+
+    // ANIMATION
+
+    function animate() {
+
+        requestAnimationFrame(animate);
+
+        if (currentObject) {
+
+            currentObject.rotation.y += 0.005;
+
+            currentObject.rotation.x += 0.002;
+        }
+
+        renderer.render(
+            scene,
+            camera
+        );
+    }
+
+
+    animate();
+}
+
+
+// ===============================
+// ESCAPE HTML
+// ===============================
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+}
+
+
+// ===============================
+// START
+// ===============================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        showPage("home");
+
+        console.log(
+            "JARVIS ONLINE"
+        );
+
+    }
+);
     grid.innerHTML = "";
 
     // CREATE MODEL CARD
