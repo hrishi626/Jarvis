@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -11,8 +12,10 @@
 
     <title>JARVIS</title>
 
-    <!-- JARVIS UI -->
-    <link rel="stylesheet" href="style.css?v=3">
+    <link
+        rel="stylesheet"
+        href="style.css?v=4"
+    >
 
     <!-- THREE.JS -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -25,9 +28,7 @@
 <div id="app">
 
 
-    <!-- ========================= -->
     <!-- HEADER -->
-    <!-- ========================= -->
 
     <header>
 
@@ -35,6 +36,414 @@
             J.A.R.V.I.S.
         </div>
 
+        <div class="status">
+
+            <span class="dot"></span>
+
+            SYSTEM ONLINE
+
+        </div>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main id="screen">
+
+
+        <!-- HOME -->
+
+        <section
+            id="home"
+            class="page active"
+        >
+
+            <div class="home-grid">
+
+
+                <aside class="panel">
+
+                    <h3>SYSTEM</h3>
+
+                    <div class="stat">
+                        <span>CPU</span>
+                        <span>████░░</span>
+                    </div>
+
+                    <div class="stat">
+                        <span>RAM</span>
+                        <span>█████░</span>
+                    </div>
+
+                    <div class="stat">
+                        <span>STATUS</span>
+                        <span>READY</span>
+                    </div>
+
+                </aside>
+
+
+
+                <section class="core-area">
+
+                    <div class="core">
+
+                        <div class="ring ring1"></div>
+                        <div class="ring ring2"></div>
+                        <div class="ring ring3"></div>
+
+                        <div class="core-letter">
+                            J
+                        </div>
+
+                    </div>
+
+
+                    <div class="message">
+
+                        <div id="mainMessage">
+                            How may I assist?
+                        </div>
+
+                        <small id="subMessage">
+                            Awaiting command.
+                        </small>
+
+                    </div>
+
+                </section>
+
+
+
+                <aside class="panel activity">
+
+                    <h3>ACTIVITY</h3>
+
+                    <div id="activityText">
+                        System initialized.
+                    </div>
+
+                </aside>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MODELS -->
+
+        <section
+            id="models"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>MODELS</h1>
+
+                    <p>
+                        Your 3D model library
+                    </p>
+
+                </div>
+
+
+                <button
+                    onclick="showPage('home')"
+                >
+                    ← HOME
+                </button>
+
+            </div>
+
+
+            <div
+                id="modelGrid"
+                class="model-grid"
+            ></div>
+
+        </section>
+
+
+
+        <!-- CREATE MODEL -->
+
+        <section
+            id="create"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>CREATE MODEL</h1>
+
+                    <p>
+                        Define a new 3D model
+                    </p>
+
+                </div>
+
+
+                <button
+                    onclick="showPage('models')"
+                >
+                    ← MODELS
+                </button>
+
+            </div>
+
+
+            <div class="create-box">
+
+                <label for="modelName">
+                    MODEL NAME
+                </label>
+
+
+                <input
+                    id="modelName"
+                    type="text"
+                    placeholder="Earth1.0"
+                >
+
+
+                <label for="modelDescription">
+                    DESCRIPTION
+                </label>
+
+
+                <textarea
+                    id="modelDescription"
+                    placeholder="Describe what JARVIS should create..."
+                ></textarea>
+
+
+                <button
+                    class="primary"
+                    onclick="createModel()"
+                >
+                    CREATE MODEL
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MODEL VIEWER -->
+
+        <section
+            id="viewer"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1 id="viewerTitle">
+                        MODEL
+                    </h1>
+
+                    <p id="viewerDescription"></p>
+
+                </div>
+
+
+                <button
+                    onclick="showPage('models')"
+                >
+                    ← MODELS
+                </button>
+
+            </div>
+
+
+            <div
+                id="threeContainer"
+            ></div>
+
+        </section>
+
+
+
+        <!-- PROJECTS -->
+
+        <section
+            id="projects"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>PROJECTS</h1>
+
+                    <p>
+                        JARVIS projects
+                    </p>
+
+                </div>
+
+
+                <button
+                    onclick="showPage('home')"
+                >
+                    ← HOME
+                </button>
+
+            </div>
+
+
+            <div class="empty">
+                PROJECT SYSTEM READY
+            </div>
+
+        </section>
+
+
+
+        <!-- SYSTEM -->
+
+        <section
+            id="system"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>SYSTEM</h1>
+
+                    <p>
+                        JARVIS configuration
+                    </p>
+
+                </div>
+
+
+                <button
+                    onclick="showPage('home')"
+                >
+                    ← HOME
+                </button>
+
+            </div>
+
+
+            <div class="system-box">
+
+
+                <div>
+
+                    <span>AI ENGINE</span>
+
+                    <strong>
+                        OLLAMA
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>VISION</span>
+
+                    <strong>
+                        NOT CONNECTED
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>VOICE</span>
+
+                    <strong>
+                        NOT CONNECTED
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>ARDUINO</span>
+
+                    <strong>
+                        NOT CONNECTED
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <button
+            onclick="showPage('home')"
+        >
+            HOME
+        </button>
+
+
+        <button
+            onclick="showPage('models')"
+        >
+            MODELS
+        </button>
+
+
+        <button
+            onclick="showPage('projects')"
+        >
+            PROJECTS
+        </button>
+
+
+        <button
+            onclick="showPage('system')"
+        >
+            SYSTEM
+        </button>
+
+    </nav>
+
+
+</div>
+
+
+
+<!-- JARVIS LOGIC -->
+
+<script src="app.js?v=4"></script>
+
+
+</body>
+
+</html>
         <div class="status">
 
             <span class="dot"></span>
